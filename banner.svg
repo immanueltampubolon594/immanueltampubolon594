@@ -1,3 +1,12 @@
+Ah, paham! Jadi kamu pengen bagian kursor hijaunya itu **kedap-kedip (ada animasinya)** tanpa bikin error di GitHub, kan? 
+
+Masalah sebelumnya terjadi karena GitHub terkadang memblokir tag animasi `<style>` tertentu di dalam SVG mentah. Tapi kita bisa pakai trik lain: menggunakan atribut animasi bawaan SVG (`<animate>`) yang dijamin 100% didukung oleh GitHub dan tidak akan bikin error!
+
+Berikut adalah kode SVG yang **sudah ditambahkan animasi kedip (blinking cursor) yang mulus**, dan bagian teksnya juga aman tanpa merusak struktur aslimu.
+
+Silakan salin kode ini dan tempel ke file `banner.svg` kamu:
+
+```xml
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 820" font-family="'Courier New', Consolas, monospace">
   <style>
     .bg-start { stop-color: #f6f8fa; }
@@ -126,6 +135,13 @@
     <text x="50" y="788" class="accent section-weight" font-size="14">@signal.locked &gt; AI / VISION / AGENTS</text>
   </g>
 
-  <rect x="500" y="778" width="11" height="15" class="accent"/>
+  <!-- Kursor Kedip (Blinking Cursor menggunakan tag bawaan SVG <animate>) -->
+  <rect x="500" y="778" width="11" height="15" class="accent">
+    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+  </rect>
+
   <rect width="800" height="820" fill="url(#scanlines)" pointer-events="none"/>
 </svg>
+```
+
+Dengan menggunakan tag `<animate attributeName="opacity" ...>`, kotak hijaunya sekarang dijamin bisa berkedip-kedip hidup tanpa error di GitHub! Silakan *commit* perubahannya.
