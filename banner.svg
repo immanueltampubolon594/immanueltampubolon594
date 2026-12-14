@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 820" font-family="'Courier New', Consolas, monospace" xmlns:c2pa="http://c2pa.org/manifest">
   <style>
-    /* Default (light mode) colors - Pink/Magenta */
     .bg-start { stop-color: #fcf1f5; }
     .bg-end { stop-color: #f0e1e8; }
     .window-fill { fill: #ffffff; }
@@ -14,7 +13,6 @@
     .scanline-fill { fill: #000; opacity: 0.04; }
     .section-weight { font-weight: bold; }
 
-    /* Dark mode overrides - Pink Neon / Cyberpunk Style */
     @media (prefers-color-scheme: dark) {
       .bg-start { stop-color: #120712; }
       .bg-end { stop-color: #060206; }
@@ -29,6 +27,62 @@
       .scanline-fill { fill: #000; opacity: 0.2; }
       .section-weight { font-weight: normal; }
     }
+
+    /* Typewriter reveal (left to right) */
+    .type {
+      animation-name: reveal;
+      animation-duration: 0.6s;
+      animation-timing-function: steps(24, end);
+      animation-fill-mode: both;
+    }
+    @keyframes reveal {
+      from { clip-path: inset(-10px 100% -10px 0); }
+      to   { clip-path: inset(-10px -40px -10px 0); }
+    }
+
+    /* Label fade + slide */
+    .fade {
+      animation: fadein 0.4s ease-out both;
+    }
+    @keyframes fadein {
+      from { opacity: 0; transform: translateX(-8px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Divider draws itself */
+    .draw {
+      stroke-dasharray: 700;
+      animation: drawline 0.8s ease-out both;
+    }
+    @keyframes drawline {
+      from { stroke-dashoffset: 700; }
+      to   { stroke-dashoffset: 0; }
+    }
+
+    /* Blinking cursor (starts after typing finishes) */
+    .blink {
+      animation: blinkcur 1s steps(1, end) infinite;
+      opacity: 0;
+    }
+    @keyframes blinkcur {
+      0%, 49%   { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Live status dot */
+    .pulse {
+      animation: pulsedot 1.6s ease-in-out infinite;
+    }
+    @keyframes pulsedot {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.25; }
+    }
+
+    /* Respect reduced-motion: show everything immediately */
+    @media (prefers-reduced-motion: reduce) {
+      .type, .fade, .draw { animation: none; }
+      .blink { animation: none; opacity: 1; }
+    }
   </style>
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
@@ -41,87 +95,65 @@
     </pattern>
   </defs>
   <rect width="800" height="820" fill="url(#bgGrad)" rx="12"/>
-  <rect x="20" y="20" width="760" height="780" rx="10" class="window-fill" stroke-width="1" style="stroke: currentColor;"/>
+  <rect x="20" y="20" width="760" height="780" rx="10" class="window-fill"/>
   <rect x="20" y="20" width="760" height="780" rx="10" fill="none" class="window-stroke" stroke-width="1.5"/>
   <rect x="20" y="20" width="760" height="36" rx="10" class="titlebar-fill"/>
   <rect x="20" y="46" width="760" height="10" class="titlebar-fill"/>
   <circle cx="44" cy="38" r="7" fill="#ff5f57"/>
   <circle cx="66" cy="38" r="7" fill="#febc2e"/>
   <circle cx="88" cy="38" r="7" fill="#28c840"/>
-  <text x="400" y="43" class="title-text" font-size="13" text-anchor="middle">immanueltampubolon594 / README.md</text>
+  <text x="330" y="43" class="title-text" font-size="13" text-anchor="middle">immanueltampubolon594 / README.md</text>
   <text x="750" y="43" class="title-text" font-size="12" text-anchor="end">immanuel@ai:~ $ ./profile --live</text>
   <g font-size="15">
-    <text x="50" y="100" class="primary section-weight" font-size="16">immanuel@agentlab:~ $</text>
-    <text x="340" y="100" class="label" font-size="13">session.active</text>
-
-    <text x="50" y="145" class="primary section-weight" font-size="14" letter-spacing="2">SYSTEM.INFO / PROFILE.LOADED</text>
-    <line x1="50" y1="152" x2="750" y2="152" class="divider" stroke-width="2"/>
-
-    <text x="50" y="180" class="label">Subject</text>
-    <text x="220" y="180" class="primary">:  Immanuel Tampubolon</text>
-
-    <text x="50" y="203" class="label">Role</text>
-    <text x="220" y="203" class="primary">:  AI &amp; Software Engineer | DevOps</text>
-
-    <text x="50" y="226" class="label">Affiliation</text>
-    <text x="220" y="226" class="primary">:  Institut Teknologi Del</text>
-
-    <text x="50" y="249" class="label">Base</text>
-    <text x="220" y="249" class="primary">:  North Sumatra, Indonesia</text>
-
-    <text x="50" y="272" class="label">Status</text>
-    <text x="220" y="272" class="accent section-weight">:  Building / Shipping / Open-to-Work</text>
-
-    <text x="50" y="315" class="primary section-weight" font-size="14" letter-spacing="2">RESEARCH.MODE</text>
-    <line x1="50" y1="322" x2="750" y2="322" class="divider" stroke-width="2"/>
-
-    <text x="50" y="350" class="label">Primary</text>
-    <text x="220" y="350" class="primary">:  Applied AI Engineering</text>
-
-    <text x="50" y="373" class="label">Direction</text>
-    <text x="220" y="373" class="primary">:  Production-grade ML systems</text>
-
-    <text x="50" y="396" class="label">Themes</text>
-    <text x="220" y="396" class="primary">:  Computer Vision · RAG · Agents</text>
-
-    <text x="50" y="440" class="primary section-weight" font-size="14" letter-spacing="2">BUILD.LOG</text>
-    <line x1="50" y1="447" x2="750" y2="447" class="divider" stroke-width="2"/>
-
-    <text x="50" y="475" class="label">OmniPresence</text>
-    <text x="230" y="475" class="primary">:  Desk-occupancy analytics (YOLOv8)</text>
-
-    <text x="50" y="498" class="label">CyberGuard</text>
-    <text x="230" y="498" class="primary">:  RAG cybersecurity assistant</text>
-
-    <text x="50" y="521" class="label">Sentinel</text>
-    <text x="230" y="521" class="primary">:  Autonomous AI coding agent</text>
-
-    <text x="50" y="544" class="label">DevPulse</text>
-    <text x="230" y="544" class="primary">:  AI code reviewer for GitHub PRs</text>
-
-    <text x="50" y="567" class="label">VoiceGuard</text>
-    <text x="230" y="567" class="primary">:  AI voice detection (AASIST)</text>
-
-    <text x="50" y="610" class="primary section-weight" font-size="14" letter-spacing="2">STACK</text>
-    <line x1="50" y1="617" x2="750" y2="617" class="divider" stroke-width="2"/>
-
-    <text x="50" y="645" class="label">ML / AI</text>
-    <text x="220" y="645" class="primary">:  PyTorch · YOLOv8 · LangChain · Cohere</text>
-
-    <text x="50" y="668" class="label">Backend</text>
-    <text x="220" y="668" class="primary">:  FastAPI · Laravel · Go · Node.js</text>
-
-    <text x="50" y="691" class="label">Frontend</text>
-    <text x="220" y="691" class="primary">:  Next.js · React · TypeScript · Tailwind</text>
-
-    <text x="50" y="714" class="label">Infra</text>
-    <text x="220" y="714" class="primary">:  Docker · Nginx</text>
-
-    <text x="50" y="757" class="primary section-weight" font-size="14" letter-spacing="2">GRID.LINKS</text>
-    <line x1="50" y1="764" x2="750" y2="764" class="divider" stroke-width="2"/>
-
-    <text x="50" y="788" class="accent section-weight" font-size="14">@signal.locked &gt; AI / VISION / AGENTS</text>
+        <text x="50" y="100" class="primary section-weight fade" font-size="16" style="animation-delay:0.40s">immanuel@agentlab:~ $</text>
+    <text x="340" y="100" class="label fade" font-size="13" style="animation-delay:0.70s">session.active</text>
+    <circle cx="332" cy="96" r="3.5" class="accent pulse"/>
+    <text x="50" y="145" class="primary section-weight type" font-size="14" letter-spacing="2" style="animation-delay:0.90s;animation-duration:0.45s">SYSTEM.INFO / PROFILE.LOADED</text>
+    <line x1="50" y1="152" x2="750" y2="152" class="divider draw" stroke-width="2" style="animation-delay:1.05s"/>
+    <text x="50" y="180" class="label fade" style="animation-delay:1.25s">Subject</text>
+    <text x="220" y="180" class="primary type" style="animation-delay:1.35s;animation-duration:0.26s;animation-timing-function:steps(22,end)">:  Immanuel Tampubolon</text>
+    <text x="50" y="203" class="label fade" style="animation-delay:1.55s">Role</text>
+    <text x="220" y="203" class="primary type" style="animation-delay:1.65s;animation-duration:0.46s;animation-timing-function:steps(38,end)">:  AI &amp; Software Engineer | DevOps</text>
+    <text x="50" y="226" class="label fade" style="animation-delay:2.05s">Affiliation</text>
+    <text x="220" y="226" class="primary type" style="animation-delay:2.15s;animation-duration:0.30s;animation-timing-function:steps(25,end)">:  Institut Teknologi Del</text>
+    <text x="50" y="249" class="label fade" style="animation-delay:2.39s">Base</text>
+    <text x="220" y="249" class="primary type" style="animation-delay:2.49s;animation-duration:0.32s;animation-timing-function:steps(27,end)">:  North Sumatra, Indonesia</text>
+    <text x="50" y="272" class="label fade" style="animation-delay:2.75s">Status</text>
+    <text x="220" y="272" class="accent section-weight type" style="animation-delay:2.85s;animation-duration:0.44s;animation-timing-function:steps(37,end)">:  Building / Shipping / Open-to-Work</text>
+    <text x="50" y="315" class="primary section-weight type" font-size="14" letter-spacing="2" style="animation-delay:3.29s;animation-duration:0.45s">RESEARCH.MODE</text>
+    <line x1="50" y1="322" x2="750" y2="322" class="divider draw" stroke-width="2" style="animation-delay:3.44s"/>
+    <text x="50" y="350" class="label fade" style="animation-delay:3.64s">Primary</text>
+    <text x="220" y="350" class="primary type" style="animation-delay:3.74s;animation-duration:0.30s;animation-timing-function:steps(25,end)">:  Applied AI Engineering</text>
+    <text x="50" y="373" class="label fade" style="animation-delay:3.98s">Direction</text>
+    <text x="220" y="373" class="primary type" style="animation-delay:4.08s;animation-duration:0.36s;animation-timing-function:steps(30,end)">:  Production-grade ML systems</text>
+    <text x="50" y="396" class="label fade" style="animation-delay:4.38s">Themes</text>
+    <text x="220" y="396" class="primary type" style="animation-delay:4.48s;animation-duration:0.40s;animation-timing-function:steps(33,end)">:  Computer Vision · RAG · Agents</text>
+    <text x="50" y="440" class="primary section-weight type" font-size="14" letter-spacing="2" style="animation-delay:4.86s;animation-duration:0.45s">BUILD.LOG</text>
+    <line x1="50" y1="447" x2="750" y2="447" class="divider draw" stroke-width="2" style="animation-delay:5.01s"/>
+    <text x="50" y="475" class="label fade" style="animation-delay:5.21s">OmniPresence</text>
+    <text x="230" y="475" class="primary type" style="animation-delay:5.31s;animation-duration:0.43s;animation-timing-function:steps(36,end)">:  Desk-occupancy analytics (YOLOv8)</text>
+    <text x="50" y="498" class="label fade" style="animation-delay:5.69s">CyberGuard</text>
+    <text x="230" y="498" class="primary type" style="animation-delay:5.79s;animation-duration:0.36s;animation-timing-function:steps(30,end)">:  RAG cybersecurity assistant</text>
+    <text x="50" y="521" class="label fade" style="animation-delay:6.09s">Sentinel</text>
+    <text x="230" y="521" class="primary type" style="animation-delay:6.19s;animation-duration:0.35s;animation-timing-function:steps(29,end)">:  Autonomous AI coding agent</text>
+    <text x="50" y="544" class="label fade" style="animation-delay:6.47s">DevPulse</text>
+    <text x="230" y="544" class="primary type" style="animation-delay:6.57s;animation-duration:0.41s;animation-timing-function:steps(34,end)">:  AI code reviewer for GitHub PRs</text>
+    <text x="50" y="567" class="label fade" style="animation-delay:6.92s">VoiceGuard</text>
+    <text x="230" y="567" class="primary type" style="animation-delay:7.02s;animation-duration:0.36s;animation-timing-function:steps(30,end)">:  AI voice detection (AASIST)</text>
+    <text x="50" y="610" class="primary section-weight type" font-size="14" letter-spacing="2" style="animation-delay:7.37s;animation-duration:0.45s">STACK</text>
+    <line x1="50" y1="617" x2="750" y2="617" class="divider draw" stroke-width="2" style="animation-delay:7.52s"/>
+    <text x="50" y="645" class="label fade" style="animation-delay:7.72s">ML / AI</text>
+    <text x="220" y="645" class="primary type" style="animation-delay:7.82s;animation-duration:0.48s;animation-timing-function:steps(40,end)">:  PyTorch · YOLOv8 · LangChain · Cohere</text>
+    <text x="50" y="668" class="label fade" style="animation-delay:8.24s">Backend</text>
+    <text x="220" y="668" class="primary type" style="animation-delay:8.34s;animation-duration:0.42s;animation-timing-function:steps(35,end)">:  FastAPI · Laravel · Go · Node.js</text>
+    <text x="50" y="691" class="label fade" style="animation-delay:8.70s">Frontend</text>
+    <text x="220" y="691" class="primary type" style="animation-delay:8.80s;animation-duration:0.50s;animation-timing-function:steps(42,end)">:  Next.js · React · TypeScript · Tailwind</text>
+    <text x="50" y="714" class="label fade" style="animation-delay:9.24s">Infra</text>
+    <text x="220" y="714" class="primary type" style="animation-delay:9.34s;animation-duration:0.20s;animation-timing-function:steps(17,end)">:  Docker · Nginx</text>
+    <text x="50" y="757" class="primary section-weight type" font-size="14" letter-spacing="2" style="animation-delay:9.54s;animation-duration:0.7s">GRID.LINKS</text>
+    <line x1="50" y1="764" x2="750" y2="764" class="divider draw" stroke-width="2" style="animation-delay:9.69s"/>
+    <text x="50" y="788" class="accent section-weight type" font-size="14" style="animation-delay:9.89s;animation-duration:0.6s;animation-timing-function:steps(37,end)">@signal.locked &gt; AI / VISION / AGENTS</text>
+    <rect x="365" y="776" width="9" height="15" class="accent blink" style="animation-delay:10.59s"/>
   </g>
-  <rect x="500" y="778" width="11" height="15" class="accent"/>
   <rect width="800" height="820" fill="url(#scanlines)" pointer-events="none"/>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplNTljYWU5My02ZTAzLTRlYTItODQ1NC05ODVjZjZjNDZkZTEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFva6qy1HQGtdaR5oN4aMWsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphYjZjNzZiMC01Yjg0LTQzOTYtOGQ4NS1lOGU1N2VjNTMzYTJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNotyb67DcgmttmpOklQpoqKAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggVHzVIaI/SaIpczFzlX/V/guWPur5kn3bCcpwdDXi9TmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAvQ6U9F3o4hA7DXMKiOz7kAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIJwwerIPq5THDscp/ThYmjyZXnCPMqdUZoZOgCdxRCymZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRiuZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU1OWNhZTkzLTZlMDMtNGVhMi04NDU0LTk4NWNmNmM0NmRlMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjVlM2Y2ZTJlLTE4OTQtNDg4Yy04ZDQ5LWM4OWM4MzkwZjFlNHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBUfNUhoj9JoilzMXOVf9X+C5Y+6vmSfdsJynB0NeL1OaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg/sl/kPL10/0Rm2Nrta+LWLpXfmD948dJAClEXP38b6GiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggCB+wsVCxCHbTZtnxZKuKFkOUITjNksLgby38VmL7ZwN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGS+p+HbdaSgf1D3/x/6TNvLk1mjq6IZiVvKg52qizpr582YP/Z7lJfl1yasNEHRrAn3PAo42+ixAxozm+HFGxM=</c2pa:manifest></metadata></svg>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0NzhkNGY0Yy1mYTY3LTQ4MjMtYWRjMS1iNDA1OWRkMmFkYmMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGWG9e5KHOYwVqLm+o4Ki40AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyNjM0N2M2Mi1jYjk5LTQzMjQtODQyNy0zY2UwNTRkNWE2ZDZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoarv1fNy6tmBsdGUT9imTDwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggbFy6bLUYKYDFwUMflEHguE41l4v55epvokrDKy2kXT+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCKtHOAXrvluNj4FNffyEwAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIId/Om75glJGj6M0T3wn6H139Z8hqF/ahiK9gHhg2jhMZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSmHZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQ3OGQ0ZjRjLWZhNjctNDgyMy1hZGMxLWI0MDU5ZGQyYWRiYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjczM2UzYTg2LTA2MmQtNGJjYy1hOWU3LTY1NDgxYzFiNDFkYnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBsXLpstRgpgMXBQx+UQeC4TjWXi/nl6m+iSsMrLaRdP6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggOBptgqTZDTBt/MK3/lKmmDfqiVGR3bSYzxusH/5nw2eiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggiZ5K0X7kef8rwQfmXy88c0mUfLIW4KVPTPDJ3ni4tTl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGJGNBCHJqGRY0E4WfsqjgGWh8ZOrZjHnCFA37ARC543xz381W2TiA1aif0TLv46RZe1csgdgTo0Io2I+gyo7Do=</c2pa:manifest></metadata></svg>
