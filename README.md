@@ -3,7 +3,7 @@
 ## SYSTEM.INFO
 [IDENTITY] : Immanuel Tampubolon
 [ROLE]     : AI Engineer Intern @ Institut Teknologi Del
-[FOCUS]    : Production-grade AI systems (LLM agents, RAG, Computer Vision, Multi-Agent)
+[FOCUS]    : Production-grade AI systems (LLM agents, RAG, Computer Vision)
 [STATUS]   : Building/Shipping/Open-to-Internships
 
 ---
