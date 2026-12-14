@@ -1,18 +1,14 @@
 <div align="center">
 
-<!-- ANIMASI KETIK (LEBAR SUDAH DIATUR KE 950 BIAR TIDAK KEPOTONG) -->
-<h1 align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=24&duration=3500&pause=1000&color=38BDF8&center=true&vCenter=true&width=950&lines=Role%3A+AI+%26+Software+Engineer+%7C+DevOps;Focus%3A+LLM+Agents+%7C+RAG+%7C+Computer+Vision;Status%3A+Building+%2F+Shipping+%2F+Open-to-Work" alt="Typing SVG" />
-</h1>
 
 <br/>
 
-<!-- BANNER TERMINAL SVG KAMU -->
-<img src="./banner.svg" alt="Immanuel Tampubolon — AI Engineer" width="100%"/>
+<!-- BANNER UTAMA KAMU (Tetap Asli, Tidak Ada yang Diubah) -->
+<img src="./banner.svg" alt="Immanuel Tampubolon — AI Engineer" width="80%"/>
 
-<br/><br/>
+<br/>
 
-<!-- BADGE SOSIAL -->
+<!-- BADGE SOSIAL (Tetap Asli) -->
 [![GitHub](https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/immanueltampubolon594)
 [![Portfolio](https://img.shields.io/badge/PORTFOLIO-FF5722?style=for-the-badge&logo=vercel&logoColor=white)](https://portfolio-gamma-blush-68.vercel.app)
 [![LinkedIn](https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/immanuel-tampubolon-4a950840b)
