@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 820" font-family="'Courier New', Consolas, monospace">
   <style>
-    /* Default (light mode) colors */
     .bg-start { stop-color: #f6f8fa; }
     .bg-end { stop-color: #e8edf2; }
     .window-fill { fill: #ffffff; }
@@ -14,7 +13,6 @@
     .scanline-fill { fill: #000; opacity: 0.04; }
     .section-weight { font-weight: bold; }
 
-    /* Dark mode & Hacker styling overrides */
     @media (prefers-color-scheme: dark) {
       .bg-start { stop-color: #070b19; }
       .bg-end { stop-color: #020409; }
@@ -22,30 +20,12 @@
       .window-stroke { stroke: #1e3a8a; }
       .titlebar-fill { fill: #0f172a; }
       .title-text { fill: #94a3b8; }
-      .primary { fill: #38bdf8; filter: drop-shadow(0px 0px 2px rgba(56, 189, 248, 0.4)); }
+      .primary { fill: #38bdf8; }
       .label { fill: #93c5fd; }
-      .accent { fill: #22c55e; filter: drop-shadow(0px 0px 3px rgba(34, 197, 94, 0.6)); }
+      .accent { fill: #22c55e; }
       .divider { stroke: #38bdf8; opacity: 0.5; }
       .scanline-fill { fill: #000; opacity: 0.2; }
       .section-weight { font-weight: normal; }
-    }
-
-    /* Animasi Kursor Kedip */
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-    .cursor {
-      animation: blink 1s infinite;
-    }
-
-    /* Animasi Fade In untuk Teks */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .fade-in {
-      animation: fadeIn 1.2s ease-out forwards;
     }
   </style>
 
@@ -60,30 +40,23 @@
     </pattern>
   </defs>
 
-  <!-- Background -->
   <rect width="800" height="820" fill="url(#bgGrad)" rx="12"/>
-
-  <!-- Window chrome / title bar -->
   <rect x="20" y="20" width="760" height="780" rx="10" class="window-fill" stroke-width="1" style="stroke: currentColor;"/>
   <rect x="20" y="20" width="760" height="780" rx="10" fill="none" class="window-stroke" stroke-width="1.5"/>
   <rect x="20" y="20" width="760" height="36" rx="10" class="titlebar-fill"/>
   <rect x="20" y="46" width="760" height="10" class="titlebar-fill"/>
 
-  <!-- Traffic lights -->
   <circle cx="44" cy="38" r="7" fill="#ff5f57"/>
   <circle cx="66" cy="38" r="7" fill="#febc2e"/>
   <circle cx="88" cy="38" r="7" fill="#28c840"/>
 
-  <!-- Title bar text -->
   <text x="400" y="43" class="title-text" font-size="13" text-anchor="middle">immanueltampubolon594 / README.md</text>
   <text x="750" y="43" class="title-text" font-size="12" text-anchor="end">immanuel@ai:~ $ ./profile --live</text>
 
-  <!-- Info panel dengan efek animasi fade-in -->
-  <g font-size="15" class="fade-in">
+  <g font-size="15">
     <text x="50" y="100" class="primary section-weight" font-size="16">immanuel@agentlab:~ $</text>
     <text x="340" y="100" class="label" font-size="13">session.active</text>
 
-    <!-- SYSTEM.INFO -->
     <text x="50" y="145" class="primary section-weight" font-size="14" letter-spacing="2">SYSTEM.INFO / PROFILE.LOADED</text>
     <line x1="50" y1="152" x2="750" y2="152" class="divider" stroke-width="2"/>
 
@@ -102,7 +75,6 @@
     <text x="50" y="272" class="label">Status</text>
     <text x="220" y="272" class="accent section-weight">:  Building / Shipping / Open-to-Work</text>
 
-    <!-- RESEARCH.MODE -->
     <text x="50" y="315" class="primary section-weight" font-size="14" letter-spacing="2">RESEARCH.MODE</text>
     <line x1="50" y1="322" x2="750" y2="322" class="divider" stroke-width="2"/>
 
@@ -115,7 +87,6 @@
     <text x="50" y="396" class="label">Themes</text>
     <text x="220" y="396" class="primary">:  Computer Vision · RAG · Agents</text>
 
-    <!-- BUILD.LOG -->
     <text x="50" y="440" class="primary section-weight" font-size="14" letter-spacing="2">BUILD.LOG</text>
     <line x1="50" y1="447" x2="750" y2="447" class="divider" stroke-width="2"/>
 
@@ -134,7 +105,6 @@
     <text x="50" y="567" class="label">VoiceGuard</text>
     <text x="230" y="567" class="primary">:  AI voice detection (AASIST)</text>
 
-    <!-- STACK -->
     <text x="50" y="610" class="primary section-weight" font-size="14" letter-spacing="2">STACK</text>
     <line x1="50" y1="617" x2="750" y2="617" class="divider" stroke-width="2"/>
 
@@ -150,17 +120,12 @@
     <text x="50" y="714" class="label">Infra</text>
     <text x="220" y="714" class="primary">:  Docker · Nginx</text>
 
-    <!-- GRID.LINKS -->
     <text x="50" y="757" class="primary section-weight" font-size="14" letter-spacing="2">GRID.LINKS</text>
     <line x1="50" y1="764" x2="750" y2="764" class="divider" stroke-width="2"/>
 
-    <!-- Footer signal -->
     <text x="50" y="788" class="accent section-weight" font-size="14">@signal.locked &gt; AI / VISION / AGENTS</text>
   </g>
 
-  <!-- Blinking cursor yang bernyawa -->
-  <rect x="500" y="778" width="11" height="15" class="accent cursor"/>
-
-  <!-- Scanline overlay untuk efek layar monitor jadul/cyber -->
+  <rect x="500" y="778" width="11" height="15" class="accent"/>
   <rect width="800" height="820" fill="url(#scanlines)" pointer-events="none"/>
 </svg>
