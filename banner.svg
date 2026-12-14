@@ -1,31 +1,43 @@
+Mantap, permintaan yang bagus! Kita buat perpaduan warnanya jadi **Cyberpunk Neon (Campuran Biru Cyan terang dan Pink Magenta yang menyala)**. 
+
+Jadi, garis utama, judul sistem, dan beberapa teks penting akan pakai warna **Biru Cyan**, sementara bagian *Research*, *Stack*, dan beberapa baris log akan pakai warna **Pink Magenta**. Hasilnya dijamin sangar dan futuristik!
+
+Silakan **salin kode SVG di bawah ini**, buka file `banner.svg` kamu di GitHub, hapus semuanya, lalu tempel (*paste*) kode ini:
+
+```xml
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 820" font-family="'Courier New', Consolas, monospace">
   <style>
-    /* Default (light mode) colors - Diubah ke nuansa Pink/Magenta */
-    .bg-start { stop-color: #fcf1f5; }
-    .bg-end { stop-color: #f0e1e8; }
+    /* Default (light mode) */
+    .bg-start { stop-color: #f6f8fa; }
+    .bg-end { stop-color: #e8edf2; }
     .window-fill { fill: #ffffff; }
-    .window-stroke { stroke: #e0b4c8; }
-    .titlebar-fill { fill: #fcedf3; }
-    .title-text { fill: #7d596c; }
-    .primary { fill: #d90368; }
-    .label { fill: #7d596c; }
-    .accent { fill: #00cc66; }
-    .divider { stroke: #d90368; opacity: 0.4; }
+    .window-stroke { stroke: #d0d7de; }
+    .titlebar-fill { fill: #f0f3f6; }
+    .title-text { fill: #656d76; }
+    .primary { fill: #0969da; }
+    .pink-text { fill: #bf005f; }
+    .label { fill: #656d76; }
+    .accent { fill: #1a7f37; }
+    .divider { stroke: #0969da; opacity: 0.4; }
     .scanline-fill { fill: #000; opacity: 0.04; }
     .section-weight { font-weight: bold; }
 
-    /* Dark mode overrides - Pink Neon / Cyberpunk Style */
+    /* Dark mode overrides - Campuran Biru Cyan & Pink Neon */
     @media (prefers-color-scheme: dark) {
-      .bg-start { stop-color: #120712; }
-      .bg-end { stop-color: #060206; }
-      .window-fill { fill: #160a16; }
-      .window-stroke { stroke: #4a1535; }
-      .titlebar-fill { fill: #1f0d1f; }
-      .title-text { fill: #b8869b; }
-      .primary { fill: #ff2a85; } /* Warna Utama jadi Pink Neon yang Sangar */
-      .label { fill: #ff85b3; }   /* Label teks jadi pink muda */
-      .accent { fill: #00ff88; }  /* Aksen hijau terang */
-      .divider { stroke: #ff2a85; opacity: 0.5; }
+      .bg-start { stop-color: #060913; }
+      .bg-end { stop-color: #020307; }
+      .window-fill { fill: #0d1224; }
+      .window-stroke { stroke: #1e295c; }
+      .titlebar-fill { fill: #111832; }
+      .title-text { fill: #64748b; }
+      
+      /* Warna Campuran Biru Cyan & Pink Neon */
+      .primary { fill: #38bdf8; }         /* Biru Cyan Terang */
+      .pink-text { fill: #f43f5e; }       /* Pink Magenta Neon */
+      .label { fill: #94a3b8; }           /* Abu-abu terang */
+      .accent { fill: #22c55e; }          /* Hijau terminal */
+      
+      .divider { stroke: #38bdf8; opacity: 0.5; }
       .scanline-fill { fill: #000; opacity: 0.2; }
       .section-weight { font-weight: normal; }
     }
@@ -56,9 +68,10 @@
   <text x="750" y="43" class="title-text" font-size="12" text-anchor="end">immanuel@ai:~ $ ./profile --live</text>
 
   <g font-size="15">
-    <text x="50" y="100" class="primary section-weight" font-size="16">immanuel@agentlab:~ $</text>
+    <text x="50" y="100" class="pink-text section-weight" font-size="16">immanuel@agentlab:~ $</text>
     <text x="340" y="100" class="label" font-size="13">session.active</text>
 
+    <!-- SYSTEM.INFO (Biru Cyan) -->
     <text x="50" y="145" class="primary section-weight" font-size="14" letter-spacing="2">SYSTEM.INFO / PROFILE.LOADED</text>
     <line x1="50" y1="152" x2="750" y2="152" class="divider" stroke-width="2"/>
 
@@ -66,7 +79,7 @@
     <text x="220" y="180" class="primary">:  Immanuel Tampubolon</text>
 
     <text x="50" y="203" class="label">Role</text>
-    <text x="220" y="203" class="primary">:  AI &amp; Software Engineer | DevOps</text>
+    <text x="220" y="203" class="pink-text">:  AI &amp; Software Engineer | DevOps</text>
 
     <text x="50" y="226" class="label">Affiliation</text>
     <text x="220" y="226" class="primary">:  Institut Teknologi Del</text>
@@ -77,18 +90,20 @@
     <text x="50" y="272" class="label">Status</text>
     <text x="220" y="272" class="accent section-weight">:  Building / Shipping / Open-to-Work</text>
 
-    <text x="50" y="315" class="primary section-weight" font-size="14" letter-spacing="2">RESEARCH.MODE</text>
+    <!-- RESEARCH.MODE (Pink Neon) -->
+    <text x="50" y="315" class="pink-text section-weight" font-size="14" letter-spacing="2">RESEARCH.MODE</text>
     <line x1="50" y1="322" x2="750" y2="322" class="divider" stroke-width="2"/>
 
     <text x="50" y="350" class="label">Primary</text>
-    <text x="220" y="350" class="primary">:  Applied AI Engineering</text>
+    <text x="220" y="350" class="pink-text">:  Applied AI Engineering</text>
 
     <text x="50" y="373" class="label">Direction</text>
     <text x="220" y="373" class="primary">:  Production-grade ML systems</text>
 
     <text x="50" y="396" class="label">Themes</text>
-    <text x="220" y="396" class="primary">:  Computer Vision · RAG · Agents</text>
+    <text x="220" y="396" class="pink-text">:  Computer Vision · RAG · Agents</text>
 
+    <!-- BUILD.LOG (Biru Cyan) -->
     <text x="50" y="440" class="primary section-weight" font-size="14" letter-spacing="2">BUILD.LOG</text>
     <line x1="50" y1="447" x2="750" y2="447" class="divider" stroke-width="2"/>
 
@@ -96,18 +111,19 @@
     <text x="230" y="475" class="primary">:  Desk-occupancy analytics (YOLOv8)</text>
 
     <text x="50" y="498" class="label">CyberGuard</text>
-    <text x="230" y="498" class="primary">:  RAG cybersecurity assistant</text>
+    <text x="230" y="498" class="pink-text">:  RAG cybersecurity assistant</text>
 
     <text x="50" y="521" class="label">Sentinel</text>
     <text x="230" y="521" class="primary">:  Autonomous AI coding agent</text>
 
     <text x="50" y="544" class="label">DevPulse</text>
-    <text x="230" y="544" class="primary">:  AI code reviewer for GitHub PRs</text>
+    <text x="230" y="544" class="pink-text">:  AI code reviewer for GitHub PRs</text>
 
     <text x="50" y="567" class="label">VoiceGuard</text>
     <text x="230" y="567" class="primary">:  AI voice detection (AASIST)</text>
 
-    <text x="50" y="610" class="primary section-weight" font-size="14" letter-spacing="2">STACK</text>
+    <!-- STACK (Pink Neon) -->
+    <text x="50" y="610" class="pink-text section-weight" font-size="14" letter-spacing="2">STACK</text>
     <line x1="50" y1="617" x2="750" y2="617" class="divider" stroke-width="2"/>
 
     <text x="50" y="645" class="label">ML / AI</text>
@@ -122,6 +138,7 @@
     <text x="50" y="714" class="label">Infra</text>
     <text x="220" y="714" class="primary">:  Docker · Nginx</text>
 
+    <!-- GRID.LINKS (Biru Cyan) -->
     <text x="50" y="757" class="primary section-weight" font-size="14" letter-spacing="2">GRID.LINKS</text>
     <line x1="50" y1="764" x2="750" y2="764" class="divider" stroke-width="2"/>
 
@@ -131,3 +148,6 @@
   <rect x="500" y="778" width="11" height="15" class="accent"/>
   <rect width="800" height="820" fill="url(#scanlines)" pointer-events="none"/>
 </svg>
+```
+
+Silakan *commit changes* kodenya. Sekarang bannermu punya kombinasi warna **Biru Cyan** yang mendominasi dan diselingi aksen **Pink Neon**, bikin tampilannya kelihatan sangar, futuristik, dan nggak ngebosenin!
