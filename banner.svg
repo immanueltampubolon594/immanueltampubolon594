@@ -1,14 +1,11 @@
 <div align="center">
 
-<!-- BANNER TERMINAL SVG DI ATAS -->
-<img src="./banner.svg" alt="Immanuel Tampubolon — Profile" width="85%"/>
-
-<br/><br/>
-
-<!-- ANIMASI TEKS BERGERAK GANTI-GANTI ROLE -->
+<!-- TERMINAL BERGERAK / ANIMASI KETIK -->
 <h1 align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=24&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=650&lines=AI+Engineer;Software+Engineer;DevOps+Engineer;Building+AI+that+survives+production." alt="Typing SVG" />
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=26&duration=3500&pause=1000&color=38BDF8&center=true&vCenter=true&width=700&lines=root%40immanuel-agentlab%3A~%24+%2E%2Fprofile+--live;Subject%3A+Immanuel+Tampubolon;Role%3A+AI+%26+Software+Engineer+%7C+DevOps;Status%3A+Building+%2F+Shipping+%2F+Open-to-Work" alt="Typing SVG" />
 </h1>
+
+<br/>
 
 <!-- SOSIAL MEDIA -->
 [![GitHub](https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/immanueltampubolon594)
@@ -117,7 +114,7 @@ I'm an **AI & Software Engineer | DevOps** based in North Sumatra, Indonesia, cu
 <img src="https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white"/>
 <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white"/>
 <img src="https://img.shields.io/badge/VERCEL-000000?style=for-the-badge&logo=vercel&logoColor=white"/>
-<img src="https://img.shields.io/badge/RAILWAY-0B0D0E?style=for-the-badge&logo=railway&logoColor=white"/>
+<img src="https://img.shields.io/badge/Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white"/>
 <img src="https://img.shields.io/badge/RENDER-46E3B7?style=for-the-badge&logo=render&logoColor=white"/>
 </p>
 
