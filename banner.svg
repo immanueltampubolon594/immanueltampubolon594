@@ -14,20 +14,38 @@
     .scanline-fill { fill: #000; opacity: 0.04; }
     .section-weight { font-weight: bold; }
 
-    /* Dark mode overrides */
+    /* Dark mode & Hacker styling overrides */
     @media (prefers-color-scheme: dark) {
-      .bg-start { stop-color: #0a0f1e; }
-      .bg-end { stop-color: #050812; }
-      .window-fill { fill: #0d1526; }
-      .window-stroke { stroke: #1a2440; }
-      .titlebar-fill { fill: #111a2e; }
-      .title-text { fill: #5a6a85; }
-      .primary { fill: #00d4ff; }
-      .label { fill: #6a9cc4; }
-      .accent { fill: #4ade80; }
-      .divider { stroke: #00d4ff; opacity: 0.3; }
-      .scanline-fill { fill: #000; opacity: 0.15; }
+      .bg-start { stop-color: #070b19; }
+      .bg-end { stop-color: #020409; }
+      .window-fill { fill: #0b132b; }
+      .window-stroke { stroke: #1e3a8a; }
+      .titlebar-fill { fill: #0f172a; }
+      .title-text { fill: #94a3b8; }
+      .primary { fill: #38bdf8; filter: drop-shadow(0px 0px 2px rgba(56, 189, 248, 0.4)); }
+      .label { fill: #93c5fd; }
+      .accent { fill: #22c55e; filter: drop-shadow(0px 0px 3px rgba(34, 197, 94, 0.6)); }
+      .divider { stroke: #38bdf8; opacity: 0.5; }
+      .scanline-fill { fill: #000; opacity: 0.2; }
       .section-weight { font-weight: normal; }
+    }
+
+    /* Animasi Kursor Kedip */
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .cursor {
+      animation: blink 1s infinite;
+    }
+
+    /* Animasi Fade In untuk Teks */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 1.2s ease-out forwards;
     }
   </style>
 
@@ -43,11 +61,11 @@
   </defs>
 
   <!-- Background -->
-  <rect width="800" height="820" fill="url(#bgGrad)"/>
+  <rect width="800" height="820" fill="url(#bgGrad)" rx="12"/>
 
   <!-- Window chrome / title bar -->
   <rect x="20" y="20" width="760" height="780" rx="10" class="window-fill" stroke-width="1" style="stroke: currentColor;"/>
-  <rect x="20" y="20" width="760" height="780" rx="10" fill="none" class="window-stroke" stroke-width="1"/>
+  <rect x="20" y="20" width="760" height="780" rx="10" fill="none" class="window-stroke" stroke-width="1.5"/>
   <rect x="20" y="20" width="760" height="36" rx="10" class="titlebar-fill"/>
   <rect x="20" y="46" width="760" height="10" class="titlebar-fill"/>
 
@@ -60,20 +78,20 @@
   <text x="400" y="43" class="title-text" font-size="13" text-anchor="middle">immanueltampubolon594 / README.md</text>
   <text x="750" y="43" class="title-text" font-size="12" text-anchor="end">immanuel@ai:~ $ ./profile --live</text>
 
-  <!-- Info panel -->
-  <g font-size="15">
+  <!-- Info panel dengan efek animasi fade-in -->
+  <g font-size="15" class="fade-in">
     <text x="50" y="100" class="primary section-weight" font-size="16">immanuel@agentlab:~ $</text>
     <text x="340" y="100" class="label" font-size="13">session.active</text>
 
     <!-- SYSTEM.INFO -->
     <text x="50" y="145" class="primary section-weight" font-size="14" letter-spacing="2">SYSTEM.INFO / PROFILE.LOADED</text>
-    <line x1="50" y1="152" x2="750" y2="152" class="divider"/>
+    <line x1="50" y1="152" x2="750" y2="152" class="divider" stroke-width="2"/>
 
     <text x="50" y="180" class="label">Subject</text>
     <text x="220" y="180" class="primary">:  Immanuel Tampubolon</text>
 
     <text x="50" y="203" class="label">Role</text>
-    <text x="220" y="203" class="primary">:  AI Engineer</text>
+    <text x="220" y="203" class="primary">:  AI &amp; Software Engineer | DevOps</text>
 
     <text x="50" y="226" class="label">Affiliation</text>
     <text x="220" y="226" class="primary">:  Institut Teknologi Del</text>
@@ -86,7 +104,7 @@
 
     <!-- RESEARCH.MODE -->
     <text x="50" y="315" class="primary section-weight" font-size="14" letter-spacing="2">RESEARCH.MODE</text>
-    <line x1="50" y1="322" x2="750" y2="322" class="divider"/>
+    <line x1="50" y1="322" x2="750" y2="322" class="divider" stroke-width="2"/>
 
     <text x="50" y="350" class="label">Primary</text>
     <text x="220" y="350" class="primary">:  Applied AI Engineering</text>
@@ -99,7 +117,7 @@
 
     <!-- BUILD.LOG -->
     <text x="50" y="440" class="primary section-weight" font-size="14" letter-spacing="2">BUILD.LOG</text>
-    <line x1="50" y1="447" x2="750" y2="447" class="divider"/>
+    <line x1="50" y1="447" x2="750" y2="447" class="divider" stroke-width="2"/>
 
     <text x="50" y="475" class="label">OmniPresence</text>
     <text x="230" y="475" class="primary">:  Desk-occupancy analytics (YOLOv8)</text>
@@ -118,7 +136,7 @@
 
     <!-- STACK -->
     <text x="50" y="610" class="primary section-weight" font-size="14" letter-spacing="2">STACK</text>
-    <line x1="50" y1="617" x2="750" y2="617" class="divider"/>
+    <line x1="50" y1="617" x2="750" y2="617" class="divider" stroke-width="2"/>
 
     <text x="50" y="645" class="label">ML / AI</text>
     <text x="220" y="645" class="primary">:  PyTorch · YOLOv8 · LangChain · Cohere</text>
@@ -134,15 +152,15 @@
 
     <!-- GRID.LINKS -->
     <text x="50" y="757" class="primary section-weight" font-size="14" letter-spacing="2">GRID.LINKS</text>
-    <line x1="50" y1="764" x2="750" y2="764" class="divider"/>
+    <line x1="50" y1="764" x2="750" y2="764" class="divider" stroke-width="2"/>
 
     <!-- Footer signal -->
     <text x="50" y="788" class="accent section-weight" font-size="14">@signal.locked &gt; AI / VISION / AGENTS</text>
   </g>
 
-  <!-- Blinking cursor -->
-  <rect x="500" y="778" width="11" height="15" class="accent" opacity="0.9"/>
+  <!-- Blinking cursor yang bernyawa -->
+  <rect x="500" y="778" width="11" height="15" class="accent cursor"/>
 
-  <!-- Scanline overlay -->
-  <rect width="800" height="820" fill="url(#scanlines)"/>
+  <!-- Scanline overlay untuk efek layar monitor jadul/cyber -->
+  <rect width="800" height="820" fill="url(#scanlines)" pointer-events="none"/>
 </svg>
