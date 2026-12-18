@@ -25,7 +25,7 @@ I'm an **AI Engineer Intern** based in North Sumatra, Indonesia, currently pursu
 - 🔭 Also shipping **Sentinel** (autonomous self-correcting coding agent) and **AnomalyGuard** (multi-agent network anomaly detection)
 - 🎓 Thesis in progress: splitting **CyberGuard AI** into modular retriever/verifier/responder agents with LoRA fine-tuning for Indonesian-language digital-fraud detection
 - 🌱 Currently exploring **agentic orchestration**, **retrieval quality evaluation (RAGAS)**, and **graceful degradation patterns** (circuit breakers, rule-based fallback)
-- 💼 All projects & demos on my [Portfolio](https://portfolio-gamma-blush-68.vercel.app)
+- 💼 All projects & demos on my [Immanuel-Portofolio](https://immanuel-tampubolon.vercel.app/)
 - 🤝 **Seeking an AI Engineer Internship** — available onsite, relocation abroad, or remote
 - 📫 Reach me: **immanueltampubolon594@gmail.com**
 - ⚡ Fun fact: coffee, music, and code are my three basic needs
